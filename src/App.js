@@ -18,7 +18,7 @@ function App() {
         <main>
           <Dictionary />
         </main>
-        <footer className="App-footer">
+        <footer className="App-footer text-center">
           <small>Coded by Maria Caamano</small>
         </footer>
       </div>

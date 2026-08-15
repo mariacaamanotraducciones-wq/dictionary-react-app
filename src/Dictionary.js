@@ -1,10 +1,12 @@
 import { useState } from "react";
 import axios from "axios";
+import Results from "./Results";
 import "./Dictionary.css";
 export default function Dictionary() {
   const [keyword, setKeyword] = useState("");
+  const [results, setResults] = useState(null);
   function handleResponse(response) {
-    console.log(response.data);
+    setResults(response.data);
   }
 
   function search(event) {
@@ -17,10 +19,23 @@ export default function Dictionary() {
     setKeyword(event.target.value);
   }
   return (
-    <div className="Dictionary">
-      <form onSubmit={search}>
-        <input type="search" onChange={handleKeywordChange}></input>
+    <div className="Dictionary text-center">
+      <form onSubmit={search} className="row justify-content-center">
+        <div className="col-md-8 col-lg-6">
+          <div className="input-group">
+            <input
+              type="search"
+              className="form-control"
+              placeholder="Search for a word..."
+              onChange={handleKeywordChange}
+            />
+            <button type="submit" className="btn btn-primary">
+              Search
+            </button>
+          </div>
+        </div>
       </form>
+      <Results results={results} />
     </div>
   );
 }
