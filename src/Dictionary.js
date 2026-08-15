@@ -4,7 +4,7 @@ import "./Dictionary.css";
 export default function Dictionary() {
   const [keyword, setKeyword] = useState("");
   function handleResponse(response) {
-    console.log(response.data[0]);
+    console.log(response.data);
   }
 
   function search(event) {
