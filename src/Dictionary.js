@@ -1,20 +1,33 @@
 import { useState } from "react";
 import axios from "axios";
 import Results from "./Results";
+import Photos from "./Photos";
 import "./Dictionary.css";
+
 export default function Dictionary(props) {
   const [keyword, setKeyword] = useState(props.defaultKeyword || "sunset");
   const [results, setResults] = useState(null);
+  const [photos, setPhotos] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
-  function handleResponse(response) {
+  function handleDictionaryResponse(response) {
     setResults(response.data);
+  }
+
+  function handleImagesResponse(response) {
+    setPhotos(response.data.photos);
   }
 
   function search() {
     let key = "03e34f234b90fab95bd92od60988t445";
-    let url = `https://api.shecodes.io/dictionary/v1/define?word=${keyword}&key=${key}`;
-    axios.get(url).then(handleResponse);
+
+    // Dictionary API Call
+    let dictionaryApiUrl = `https://api.shecodes.io/dictionary/v1/define?word=${keyword}&key=${key}`;
+    axios.get(dictionaryApiUrl).then(handleDictionaryResponse);
+
+    // Images API Call
+    let imagesApiUrl = `https://api.shecodes.io/images/v1/search?query=${keyword}&key=${key}`;
+    axios.get(imagesApiUrl).then(handleImagesResponse);
   }
 
   function handleSubmit(event) {
@@ -49,11 +62,12 @@ export default function Dictionary(props) {
               </button>
             </div>
             <div className="hint text-muted small mt-2 text-start">
-              i.e. Paris, book, cat, plant...
+              i.e. Paris, wine, coding, plant...
             </div>
           </div>
         </form>
         <Results results={results} />
+        <Photos photos={photos} word={keyword} />
       </div>
     );
   } else {
