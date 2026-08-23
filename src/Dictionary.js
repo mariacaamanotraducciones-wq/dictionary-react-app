@@ -62,7 +62,7 @@ export default function Dictionary(props) {
               </button>
             </div>
             <div className="hint text-muted small mt-2 text-start">
-              i.e. Paris, wine, coding, plant...
+              i.e. Paris, book, cat, plant...
             </div>
           </div>
         </form>

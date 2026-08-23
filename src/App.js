@@ -19,7 +19,25 @@ function App() {
           <Dictionary />
         </main>
         <footer className="App-footer text-center">
-          <small>Coded by Maria Caamano</small>
+          <small>
+            Coded by Maria Caamano, open-sourced in{" "}
+            <a
+              href="https://github.com/mariacaamanotraducciones-wq/dictionary-react-app"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Git Hub
+            </a>{" "}
+            and hosted on{" "}
+            <a
+              href="https://dictionary-react-app-ecru.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {" "}
+              Vercel
+            </a>
+          </small>
         </footer>
       </div>
     </div>
