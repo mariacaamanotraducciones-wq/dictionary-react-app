@@ -21,12 +21,21 @@ export default function Results(props) {
           className="meaning-card card my-3 p-3 shadow-sm text-start"
         >
           <em className="text-primary fw-bold">{meaning.partOfSpeech}</em>
+
           <p className="mb-1 mt-2">
             <strong>Definition:</strong> {meaning.definition}
           </p>
+
           {meaning.example && (
-            <p className="text-secondary small fst-italic mb-0">
-              "{meaning.example}"
+            <p className="text-secondary small fst-italic mb-1">
+              <strong>Example:</strong> "{meaning.example}"
+            </p>
+          )}
+
+          {meaning.synonyms && meaning.synonyms.length > 0 && (
+            <p className="mb-0 small text-muted">
+              <strong>Synonyms: </strong>
+              {meaning.synonyms.join(", ")}
             </p>
           )}
         </div>
